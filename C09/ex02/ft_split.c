@@ -100,38 +100,4 @@ char	**ft_split(char *str, char *charset)
 		return (NULL);
 	return (reslut);
 }
-/*
-#include <stdio.h>
 
-void	ft_split_test(char *str, char *charset)
-{
-	char	**result;
-	int		i;
-
-	result = ft_split(str, charset);
-	i = 0;
-	while (result[i])
-	{
-		printf("%s\n", result[i]);
-		if (result[i])
-			free(result[i]);
-		i++;
-	}
-	free(result);
-	printf("====================\n");
-}
-
-int	main(void)
-{
-	ft_split_test("abc,def.lll!123", ",.!");
-	ft_split_test("abc,def..!!123", ",.!");
-	ft_split_test("abc,def..!!123", "$");
-	ft_split_test(",..!!", ",.!");
-	ft_split_test(",..!!", "");
-	ft_split_test("", ",.!");
-	ft_split_test("abc,def..!!123", "bc,def..!!12");
-	ft_split_test("abc,def..!!123", "abc,def..!!12");
-	ft_split_test("abc,def..!!123", "bc,def..!!123");
-	ft_split_test("abc,def..!!123", "abc,def..!!123");
-}
-*/
