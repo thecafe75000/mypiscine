@@ -62,7 +62,7 @@ int	ft_atoi_base(const char *str, int str_base);
 
 int	is_space(char c)
 {
-	if ((c >= '9' && c <= 13) || c == ' ')
+	if ((c >= 9 && c <= 13) || c == ' ')
 		return (1);
 	return (0);
 }
