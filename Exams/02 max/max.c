@@ -20,7 +20,7 @@ If the array is empty, the function returns 0.
 
 int max(int *tab, unsigned int len)
 {
-	unsigned i;
+	unsigned int i;
 	int max;
 
 	i = 0;
