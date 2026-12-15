@@ -32,7 +32,7 @@ size_t	ft_strspn(const char *s, const char *accept)
 		j = 0;
 		while (accept[j] && s[i] != accept[j])
 			j++;
-		if (!accept[j])
+		if (accept[j] == '\0')
 			return (i);
 		i++;
 	}
