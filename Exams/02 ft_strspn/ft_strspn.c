@@ -17,6 +17,13 @@
 
 	s[i] != accept[j]：
 	只要不相等，就说明还没有找到目标字符，因此继续检查 accept 的下一个字符
+
+	if (accept[j] == '\0')
+		return (i);
+	意思是：当前字符 s[i] 在整个 accept 中都没有找到，因此停止搜索，返回此前连续匹配的字符数量
+
+	函数末尾的return (i)
+	意思是：s 中的所有字符都已经检查完毕，而且全部存在于 accept 中
 */
 
 #include <stddef.h>
