@@ -77,39 +77,26 @@ $
 #include <stdio.h>
 #include <stdlib.h>
 
-// factor指的是当前正在尝试的”候选因数“
-// first 的作用是：控制什么时候打印 *
 int	main(int argc, char **argv)
 {
-	int	num;
-	int	factor;
-	int	first;
-
-	if (argc != 2)
+	if (argc == 2)
 	{
-		printf("\n");
-		return (0);
-	}
-	num = atoi(argv[1]);
-	factor = 2;
-	first = 1;
-	if (num <= 1)
-	{
-		printf("1\n");
-		return (0);
-	}
-	while (num > 1)
-	{
-		if (num % factor == 0) // 质数可以被自身整除
+		int n = atoi(argv[1]);
+		int p = 2;
+		if (n == 1)
+			printf("1");
+		while (n >= p)
 		{
-			if (!first)
-				printf("*");
-			printf("%d", factor);
-			first = 0;
-			num = num / factor; // 从 num 中“删除一个前面已经找到并输出了的factor 因子”
+			if (n % p == 0)
+			{
+				printf("%d", p);
+				if (n != p)
+					printf("*");
+				n /= p;
+			}
+			else
+				p++;
 		}
-		else
-			factor++; // 如果 num 不能被当前的 factor 整除，就换下一个候选因数factor
 	}
 	printf("\n");
 	return (0);
