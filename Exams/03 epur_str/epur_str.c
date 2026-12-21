@@ -47,42 +47,11 @@ $>
 
 #include <unistd.h>
 
-/*
-int	main(int argc, char **argv)
-{
-	int	i;
-
-	if (argc != 2)
-	{
-		write(1, "\n", 1);
-		return (0);
-	}
-	i = 0;
-	while (argv[1][i])
-	{
-		while (argv[1][i] == ' ' || argv[1][i] == '\t')
-			i++;
-		while (argv[1][i] != ' ' && argv[1][i] != '\t' && argv[1][i])
-		{
-			write(1, &argv[1][i], 1);
-			i++;
-		}
-		while (argv[1][i] == ' ' || argv[1][i] == '\t')
-			i++;
-		if (argv[1][i])
-			write(1, " ", 1);
-	}
-	write(1, "\n", 1);
-	return (0);
-}
-*/
-
-// 版本2 推荐
 // “空格只在两个单词之间出现，不在开头/结尾出现”
 int	main(int argc, char **argv)
 {
 	int	i;
-	int	first;
+	int	word;
 
 	if (argc != 2)
 	{
@@ -90,23 +59,23 @@ int	main(int argc, char **argv)
 		return (0);
 	}
 	i = 0;
-	first = 1; // 表示还没输出单词
-		while (argv[1][i])
+	word = 0; // 表示还没输出单词
+	while (argv[1][i])
+	{
+		// 跳过空格
+		while (argv[1][i] == ' ' || argv[1][i] == '\t')
+			i++;
+		// 读一个单词
+		if (argv[1][i] && word == 1)
+			write(1, " ", 1);
+		while (argv[1][i] && argv[1][i] != ' ' && argv[1][i] != '\t')
 		{
-			// 跳过空格
-			while (argv[1][i] == ' ' || argv[1][i] == '\t')
-				i++;
-			// 读一个单词
-			if (argv[1][i] && first == 0)
-				write(1, " ", 1);
-			while (argv[1][i] && argv[1][i] != ' ' && argv[1][i] != '\t')
-			{
-				write(1, &argv[1][i], 1);
-				i++;
-			}
-			if (first == 1)
-				first = 0; // 表示已经输出过单词
+			write(1, &argv[1][i], 1);
+			i++;
 		}
+		if (word == 0)
+			word = 1; // 表示已经输出过单词
+	}
 	write(1, "\n", 1);
 	return (0);
 }

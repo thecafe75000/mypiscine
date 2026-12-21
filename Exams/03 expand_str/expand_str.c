@@ -42,16 +42,10 @@ $>
 
 #include <unistd.h>
 
-// 判断当前字符是否是分隔符
-int	is_space(char c)
-{
-	return (c == ' ' || c == '\t');
-}
-/*
 int	main(int argc, char **argv)
 {
 	int	i;
-	int	printed_word;
+	int	word;
 
 	if (argc != 2)
 	{
@@ -59,57 +53,22 @@ int	main(int argc, char **argv)
 		return (0);
 	}
 	i = 0;
-	printed_word = 0; // 标记，是否已经输出过单词，为0表示没有输出过任何单词
-	while (argv[1][i])
-	{
-		while (is_space(argv[1][i])) // 跳过一段空格或tab
-			i++;
-		if (argv[1][i] != '\0')
-		{
-			// 已经输出过至少一个单词，那么在当前单词前加分隔符。因为printed_word初始为0，刚开始不会进入if
-			if (printed_word)
-				write(1, "   ", 3);
-			while (argv[1][i] && !is_space(argv[1][i])) // 输出一个完整的单词
-			{
-				write(1, &argv[1][i], 1);
-				i++;
-			}
-			printed_word = 1; // 已经输出过单词了
-		}
-	}
-	write(1, "\n", 1);
-	return (0);
-}
-*/
-
-// 版本2 推荐
-int	main(int argc, char **argv)
-{
-	int	i;
-	int	first;
-
-	if (argc != 2)
-	{
-		write(1, "\n", 1);
-		return (0);
-	}
-	i = 0;
-	first = 1;
+	word = 0;
 	while (argv[1][i])
 	{
 		// 跳过空格
 		while (argv[1][i] == ' ' || argv[1][i] == '\t')
 			i++;
 		// 读一个单词
-		if (argv[1][i] && first == 0)
+		if (argv[1][i] && word == 1)
 			write(1, "   ", 3);
 		while (argv[1][i] && argv[1][i] != ' ' && argv[1][i] != '\t')
 		{
 			write(1, &argv[1][i], 1);
 			i++;
 		}
-		if (first == 1)
-			first = 0; // 表示已经输出过单词
+		if (word == 0)
+			word = 1; // 表示已经输出过单词
 	}
 	write(1, "\n", 1);
 	return (0);
