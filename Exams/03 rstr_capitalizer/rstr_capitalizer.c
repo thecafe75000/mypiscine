@@ -37,9 +37,6 @@ $>
 				abC deF
 				hellO worlD
 
-	char	c;
-	c = str[i]; 这2行代码是为了拿一个临时变量处理当前字符，不改原字符串
-
 */
 
 #include <unistd.h>
