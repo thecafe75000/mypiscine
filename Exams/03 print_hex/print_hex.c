@@ -68,45 +68,41 @@ $
 		下一轮处理     = num / N
 */
 
+// 接收一个十进制整数作为命令行参数，将它转换成十六进制（Hexadecimal），然后输出
 #include <unistd.h>
+
+int	ft_atoi(char *s)
+{
+	int	i;
+	int	res;
+
+	i = 0;
+	res = 0;
+	while (s[i] >= '0' && s[i] <= '9')
+	{
+		res = res * 10 + s[i] - '0';
+		i++;
+	}
+	return (res);
+}
+void	print_hex_rec(int n)
+{
+	char	*hex;
+
+	hex = "0123456789abcdef";
+	if (n >= 16)
+		print_hex_rec(n / 16);
+	write(1, &hex[n % 16], 1);
+}
 
 int	main(int argc, char **argv)
 {
-	int		i;
-	int		result;
-	char	*base;
-	char	hex[16];
-	int		j;
+	int num;
 
-	if (argc != 2)
+	if (argc == 2)
 	{
-		write(1, "\n", 1);
-		return (0);
-	}
-	i = 0;
-	result = 0;
-	base = "0123456789abcdef";
-	// 把数字字符串转换为int整数
-	while (argv[1][i] >= '0' && argv[1][i] <= '9')
-	{
-		result = result * 10 + (argv[1][i] - '0');
-		i++;
-	}
-	if (result == 0) // 0 是进制转换算法中的特殊值，通常需要单独处理
-		write(1, "0", 1);
-	j = 0;
-	// 获取的结果里数字的顺序是反的，因此要正确输出结果，也必须每个字符倒着输出
-	while (result > 0)
-	{
-		hex[j] = base[result % 16];
-		result = result / 16;
-		j++;
-	}
-	// 倒着输出hex[j]才会正确展示结果
-	while (j > 0)
-	{
-		j--;
-		write(1, &hex[j], 1);
+		num = ft_atoi(argv[1]);
+		print_hex_rec(num);
 	}
 	write(1, "\n", 1);
 	return (0);
