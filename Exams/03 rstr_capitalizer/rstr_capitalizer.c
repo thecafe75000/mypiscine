@@ -37,6 +37,13 @@ $>
 				abC deF
 				hellO worlD
 
+	当前字母后面的字符是分隔符，则将当前字母转换为大写；否则转换为小写，
+	也就是最后一个字母变大写：
+		if (is_space(av[i][j + 1]))
+			av[i][j] = to_upper(av[i][j]);
+		else
+			av[i][j] = to_lower(av[i][j]);
+
 */
 
 #include <unistd.h>

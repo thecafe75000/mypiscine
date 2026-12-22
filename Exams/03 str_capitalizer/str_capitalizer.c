@@ -38,6 +38,13 @@ $>
 
 	这题和 rstr_capitalizer(每个单词的最后一个字母要变成大写，单词的其余字母要变成小写)的要求正好相反
 
+	当前字母前面的字符是分隔符，则将当前字母转换为大写；否则转换为小写，
+	也就是第一个字母变大写：
+	if (is_space(av[i][j - 1]))
+		av[i][j] = to_upper(av[i][j]);
+	else
+		av[i][j] = to_lower(av[i][j]);
+
 */
 
 #include <unistd.h>
