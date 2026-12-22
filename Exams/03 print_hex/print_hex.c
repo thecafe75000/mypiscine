@@ -47,6 +47,8 @@ int	ft_atoi(char *str)
 	}
 	return (res);
 }
+
+// 通过递归将十进制整数转换成十六进制
 void	print_hex_rec(int n)
 {
 	char	*hex;
