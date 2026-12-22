@@ -17,7 +17,8 @@ $> ./str_capitalizer | cat -e
 $
 $> ./str_capitalizer "Premier PETIT TesT" | cat -e
 Premier Petit Test$
-$> ./str_capitalizer "DeuxiEmE tEST uN PEU moinS  facile" "   attention C'EST pas dur QUAND mEmE" "ALLer UN DeRNier 0123456789pour LA rouTE    E " | cat -e
+$> ./str_capitalizer "DeuxiEmE tEST uN PEU moinS  facile" "   attention C'EST pas dur QUAND mEmE" "ALLer UN DeRNier 0123456789pour LA rouTE    E " | cat
+	-e
 Deuxieme Test Un Peu Moins  Facile$
    Attention C'est Pas Dur Quand Meme$
 Aller Un Dernier 0123456789pour La Route    E $
@@ -62,66 +63,58 @@ $>
 
 #include <unistd.h>
 
-int is_space(char c)
+int	is_space(char c)
 {
-	return (c == ' ' || c == '\t');
+	return (c == ' ' || c == '\t' || c == '\0');
 }
 
-// 小写字母转大写
-char to_upper(char c)
+int	is_letter(char c)
 {
-	if (c >= 'a' && c <= 'z')
-		return (c -32);
-	return (c);
+	return ((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z'));
 }
 
 // 大小字母转小写
-char to_lower(char c)
+char	to_lower(char c)
 {
 	if (c >= 'A' && c <= 'Z')
 		return (c + 32);
 	return (c);
 }
 
-void str_capitalizer(char *str)
+// 小写字母转大写
+char	to_upper(char c)
 {
-	int i;
-	int new_word;
-	char c;
-
-	new_word = 1;
-	i = 0;
-	while (str[i])
-	{
-		c = str[i];
-		if (is_space(str[i])) // 跳过空格，就是一个单词的开头
-			new_word = 1;
-		else
-		{
-			if (new_word)
-				c = to_upper(c);
-			else
-				c = to_lower(c);
-			new_word = 0;
-		}
-		write(1, &c, 1);
-		i++;
-	}
+	if (c >= 'a' && c <= 'z')
+		return (c - 32);
+	return (c);
 }
 
-int main(int argc, char **argv)
+int	main(int ac, char **av)
 {
-	int i;
+	int	j;
+	int	i;
 
-	if (argc == 1)
+	if (ac == 1)
 	{
 		write(1, "\n", 1);
 		return (0);
 	}
 	i = 1;
-	while (i < argc)
+	while (i < ac)
 	{
-		str_capitalizer(argv[i]);
+		j = 0;
+		while (av[i][j])
+		{
+			if (is_letter(av[i][j]))
+			{
+				if (is_space(av[i][j - 1]))
+					av[i][j] = to_upper(av[i][j]);
+				else
+					av[i][j] = to_lower(av[i][j]);
+			}
+			write(1, &av[i][j], 1);
+			j++;
+		}
 		write(1, "\n", 1);
 		i++;
 	}

@@ -15,7 +15,8 @@ $> ./rstr_capitalizer | cat -e
 $
 $> ./rstr_capitalizer "Premier PETIT TesT" | cat -e
 premieR petiT tesT$
-$> ./rstr_capitalizer "DeuxiEmE tEST uN PEU moinS  facile" "   attention C'EST pas dur QUAND mEmE" "ALLer UN DeRNier 0123456789pour LA rouTE    E " | cat -e
+$> ./rstr_capitalizer "DeuxiEmE tEST uN PEU moinS  facile" "   attention C'EST pas dur QUAND mEmE" "ALLer UN DeRNier 0123456789pour LA rouTE    E " | cat
+	-e
 deuxiemE tesT uN peU moinS  facilE$
    attentioN c'esT paS duR quanD memE$
 alleR uN dernieR 0123456789pouR lA routE    E $
@@ -67,42 +68,32 @@ char	to_upper(char c)
 	return (c);
 }
 
-void	rstr_capitalizer(char *str)
+int	main(int ac, char **av)
 {
-	int		i;
-	char	c;
+	int	j;
+	int	i;
 
-	i = 0;
-	while (str[i]) // 开始读取当前字符
-	{
-		c = str[i];
-		if (is_letter(str[i]))
-		{
-			// 判断当前字符后面的那个字符是否为分隔符，如果if条件为true, 说明当前字符是单词的最后一个字母
-			// 然后根据需要来处理最后一个字母
-			if (is_space(str[i + 1]))
-				c = to_upper(c);
-			else
-				c = to_lower(c);
-		}
-		write(1, &c, 1);
-		i++;
-	}
-}
-
-int	main(int argc, char **argv)
-{
-	int i;
-
-	if (argc == 1)
+	if (ac == 1)
 	{
 		write(1, "\n", 1);
 		return (0);
 	}
 	i = 1;
-	while (i < argc)
+	while (i < ac)
 	{
-		rstr_capitalizer(argv[i]);
+		j = 0;
+		while (av[i][j])
+		{
+			if (is_letter(av[i][j]))
+			{
+				if (is_space(av[i][j + 1]))
+					av[i][j] = to_upper(av[i][j]);
+				else
+					av[i][j] = to_lower(av[i][j]);
+			}
+			write(1, &av[i][j], 1);
+			j++;
+		}
 		write(1, "\n", 1);
 		i++;
 	}
